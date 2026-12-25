@@ -21,7 +21,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-DEST_ROOT = Path(r"C:\Users\user\imarch-registry")
+DEST_ROOT = Path(r"C:\Users\user\imarch-registry_doc")
 LOCAL_CARDS_DIR = "_local-cards"
 DEFAULT_TZ = "+03:00"
 
@@ -176,12 +176,15 @@ def main():
         print(f"  would write:  {cards_dest}/{base_id}.md")
         return
 
-    dest.mkdir(parents=True, exist_ok=True)
+        dest.mkdir(parents=True, exist_ok=True)
     cards_dest.mkdir(parents=True, exist_ok=True)
 
-    shutil.copy2(pass_pdf, dest / pass_pdf.name)
-    shutil.copy2(cert_pdf, dest / cert_pdf.name)
-    print(f"  copied {pass_pdf.name}, {cert_pdf.name}")
+    if src.resolve() != dest.resolve():
+        shutil.copy2(pass_pdf, dest / pass_pdf.name)
+        shutil.copy2(cert_pdf, dest / cert_pdf.name)
+        print(f"  copied {pass_pdf.name}, {cert_pdf.name}")
+    else:
+        print(f"  source == destination, skipping copy (files already in place)")
 
     (dest / "README.md").write_text(transformed, encoding="utf-8")
     print(f"  wrote {dest}/README.md")
