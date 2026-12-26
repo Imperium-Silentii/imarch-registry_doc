@@ -125,7 +125,6 @@ def build_reverse_verification(base_id: str) -> str:
 def build_card(base_id, hashes, date_iso, doc_link, pass_link, cert_link, meta):
     slug = base_id.lower()
     site_ru = f"/ru/docs/archivum/{slug}/"
-    reverse = build_reverse_verification(base_id)
 
     # Optional vault hash line — omitted if not provided
     hash_vault_line = ""
@@ -210,8 +209,6 @@ hash2="{hashes['pass']}"
 hash3="{hashes['certificate']}"
 tag="VERDICTUM"
 >}}}}
-
-{reverse}
 
 {{{{< steel_button link="/ru/docs/archivum/" text="Вернуться в Архив" margin="0.5rem" style="background: #4a3a2a;" >}}}}
 
@@ -328,7 +325,7 @@ def main():
     else:
         print("  source == destination, skipping copy (files already in place)")
 
-    (dest / "README.md").write_text(transformed, encoding="utf-8")
+    (dest / "README.md").write_text(transformed.rstrip() + "\n\n" + build_reverse_verification(base_id), encoding="utf-8")
     print(f"  wrote {dest}/README.md")
 
     date_iso = parse_date_from_id(base_id)
